@@ -2,7 +2,7 @@
 
 A tiny in-memory database engine for the command line, written in C++17.
 
-**Status:** Week 1 of 4 — records, a table, and basic commands.
+**Status:**  records, a table, and basic commands.
 
 ## Build & Run
 
@@ -17,7 +17,7 @@ g++ -std=c++17 -Wall -Wextra -o datavault main.cpp
 - A **table** is a `std::vector<Record>`.
 - Each line you type is split into tokens, the first token is the command, and the rest are parsed as `key=value` pairs.
 - Records can have **any number of fields**, and different records can have different fields. Missing values show as `-` in `SELECT ALL`.
-- Data lives in memory only (persistence arrives in Week 2).
+- Data lives in memory only
 
 ## Command reference
 
@@ -33,9 +33,9 @@ Commands are case-insensitive.
 ### INSERT
 
 ```
-datavault> INSERT name=Asha age=21
+datavault> INSERT name=Lakshmi age=17
 OK: inserted 1 record (1 total).
-datavault> INSERT name="Ravi Kumar" age=25 city=Hyderabad
+datavault> INSERT name="Yogesh" age=18 city=Hyderabad
 OK: inserted 1 record (2 total).
 ```
 
@@ -48,8 +48,8 @@ datavault> SELECT ALL
 +------------+-----+-----------+
 | name       | age | city      |
 +------------+-----+-----------+
-| Asha       | 21  | -         |
-| Ravi Kumar | 25  | Hyderabad |
+| Lakshmi    | 21  | -         |
+| Yogesh     | 18  | Hyderabad |
 +------------+-----+-----------+
 2 record(s)
 ```
@@ -69,8 +69,4 @@ Malformed commands print a message and the program keeps running. Nothing is ins
 | `SELECT` | Only `SELECT ALL` is supported this week |
 | `foo` | Unknown command |
 
-## Roadmap
-
-- **Week 2:** `SELECT WHERE`, `UPDATE ... SET`, `DELETE WHERE`, save/load to disk
-- **Week 3:** hash index and timing comparison
-- **Week 4:** multiple tables, automated tests, final demo
+---concluded---
